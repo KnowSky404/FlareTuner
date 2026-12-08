@@ -10,14 +10,16 @@ real-host verification.
 
 Work in a dedicated task worktree from the verified target branch and preserve
 unrelated user changes. Use atomic Conventional Commits. Before pushing or
-opening a PR, verify with `bash scripts/check.sh` and obtain independent review
-of the final HEAD against the target base. Record the reviewer or tool, base,
-HEAD and outcome. Resolve review findings and review changes again.
+opening a PR, run `bash scripts/check.sh` and review the full diff from the
+target base to the final HEAD with `codex review` or an equivalent independent
+reviewer. Record the reviewer or tool, base, HEAD and result. Resolve findings
+and review again when the base or submitted diff changes.
 
-Inspect automatic review for the current HEAD before merging. Keep known
-findings and actual GitHub checks and approvals binding. If an automatic service
-fails or is confirmed unavailable, record equivalent independent review. Use
-rebase merge, then verify integration before cleaning up the task worktree.
+Let the configured remote review trigger automatically. Wait for an active
+review of the current HEAD and resolve its findings. A failed or unavailable
+service may be replaced with independent review of the same base, HEAD and
+review type. Verify required GitHub checks and approvals, then rebase merge.
+Verify integration before cleaning up the task worktree.
 
 ## GitHub Actions Authorization
 
