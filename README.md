@@ -29,7 +29,6 @@ Non-goals for this MVP:
 - `tests/flaretuner_test.sh` and `tests/safety_cases.sh` - isolated shell tests and stateful failure fixtures.
 - `docs/tuning-rules.md` - detailed tuning inputs, generated settings, safety rules, and rollback model.
 - `AGENTS.md` - working instructions for Codex, Hermes-style agents, and other AI coding agents.
-- `skills/flaretuner/` - project skill for agents that can load repo-local skills.
 - `docs/superpowers/specs/` - project specs for larger changes.
 - `docs/superpowers/plans/` - implementation plans that future agents can reuse.
 
@@ -105,53 +104,16 @@ Full status may require root to read private state. It distinguishes the default
 
 The 72-case safety suite uses isolated files and simulated commands. An optional network-namespace harness passed ten real-kernel tc cases on Ubuntu. Real sysctl and production VPS acceptance remain outstanding. See the [v0.2.0 safety report](docs/runtime-safety-v020.md) for verification evidence, limitations, and follow-up acceptance. No Release is published by this change.
 
-## AI Agent Notes
-
-AI coding agents should start with [AGENTS.md](AGENTS.md). It is the authoritative agent instruction file for this repository and includes product boundaries, safety rules, test requirements, Context7 usage rules, GitHub CLI body safety, and subagent defaults.
-
-For Codex, Hermes-style agents, or other agents that support reusable skills:
-
-- Use the repo-level `AGENTS.md` before making changes.
-- Load `skills/flaretuner/SKILL.md` when working on FlareTuner behavior, docs, tests, or release workflow.
-- Treat `scripts/flaretuner.sh` as the source of truth for runtime behavior.
-- Treat `docs/tuning-rules.md` as the source of truth for tuning semantics and rollback behavior.
-- Keep this README aligned with user-visible behavior.
-- For behavior changes or bug fixes, prefer regression-test-first edits in `tests/flaretuner_test.sh`.
-- For larger changes, write or update a spec under `docs/superpowers/specs/` and an implementation plan under `docs/superpowers/plans/`.
-- If the task asks about a library, SDK, API, CLI tool, or cloud service, use Context7 MCP for current docs before answering or editing.
-- Do not use Context7 for ordinary Bash refactoring, business-logic debugging, or code review.
-
-Agent-safe local verification commands:
-
-```bash
-bash -n scripts/flaretuner.sh
-bash -n tests/flaretuner_test.sh
-bash tests/flaretuner_test.sh
-```
-
-The test suite is designed to avoid real `/etc` and `/var/lib` writes. It uses environment overrides such as `FLARETUNER_ETC_DIR`, `FLARETUNER_STATE_DIR`, `FLARETUNER_SYSCTL_CMD`, `FLARETUNER_TC_CMD`, and related command/file overrides.
-
 ## Tuning Rules
 
 See [docs/tuning-rules.md](docs/tuning-rules.md) for the profile inputs, baseline settings, workload behavior, low-memory safety rules, and rollback model.
 
 ## Development
 
-Every change uses a dedicated local Git worktree and task branch from `origin/main`, including documentation and configuration changes. Complete local verification and an independent review as described in [AGENTS.md](AGENTS.md#development-and-pr-workflow) before pushing or opening a PR.
-
-Follow the [PR review, rebase merge, and cleanup procedure](AGENTS.md#development-and-pr-workflow).
-
-GitHub Actions is disabled at repository level. Running or enabling Actions requires explicit user authorization; permission to push, open a PR, merge, or release does not include permission to run CI. Required checks run locally by default. Any future workflow definitions must be manual-only unless the user explicitly authorizes automatic triggers. Repository settings allow rebase merging only and automatically delete merged PR branches.
-
-Run shell syntax checks:
+Run the Bash syntax checks and isolated test suite:
 
 ```bash
-bash -n scripts/flaretuner.sh
-bash -n tests/flaretuner_test.sh
+bash scripts/check.sh
 ```
 
-Run the test suite:
-
-```bash
-bash tests/flaretuner_test.sh
-```
+See [development and PR workflow](AGENTS.md#development-and-pr-workflow).
