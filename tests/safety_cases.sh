@@ -660,11 +660,16 @@ test_safety_hidden_sysctl_sources() {
   mkdir -p "$safety_root/usr/lib/sysctl.d"
   echo 'net.core.default_qdisc = cake' >"$safety_root/usr/lib/sysctl.d/.provider.conf"
   echo 'net.core.default_qdisc = fq' >"$safety_root/etc/sysctl.d/.provider.conf"
+  echo 'net.core.default_qdisc = cake' >"$safety_root/etc/sysctl.d/.ignored.conf.bak"
   apply_config "$safety_config"
   local before
   before="$(source_fingerprint)"
+  echo 'unrelated backup content' >"$safety_root/etc/sysctl.d/.ignored.conf.bak"
+  [[ "$(source_fingerprint)" == "$before" ]] || fail 'non-conf file changed source fingerprint'
   echo 'net.core.default_qdisc = cake' >"$safety_root/etc/sysctl.d/.provider.conf"
   [[ "$(source_fingerprint)" != "$before" ]] || fail 'hidden change missing from source fingerprint'
+  rm -- "$safety_root/etc/sysctl.d/.provider.conf"
+  [[ "$(source_fingerprint)" != "$before" ]] || fail 'masked vendor source was not restored to the fingerprint'
 }
 
 run_safety_tests() {
