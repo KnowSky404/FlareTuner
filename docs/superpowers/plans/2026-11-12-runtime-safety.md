@@ -27,7 +27,7 @@ No release, profile-value changes, kernel changes, persistence, or integration.
    every step, metadata commit, cleanup and rollback against drift.
 6. Accurate read-only status; update README and tuning rules; add acceptance
    report including test boundaries and v0.3/integration follow-ups.
-7. Required syntax/tests/diff checks, commit, exact-HEAD local Codex review,
+7. Required syntax/tests/diff checks, commit, current-HEAD review per [AGENTS.md](../../../AGENTS.md#development-and-pr-workflow),
    Actions-disabled push/PR, automatic-review inspection, rebase merge, cleanup.
 
 ## Evidence and boundaries

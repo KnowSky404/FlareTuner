@@ -20,9 +20,9 @@ Use this skill to keep FlareTuner changes aligned with its narrow safety model: 
 For every change, including docs and configuration, follow `AGENTS.md`'s Development And PR Workflow and GitHub Actions Authorization sections:
 
 1. Create a dedicated local worktree and task branch from current `origin/main` before editing.
-2. Verify locally, create focused Conventional Commits, and complete local Codex `/review` before every push and PR creation. Fix findings and repeat review after changes; reuse only for unchanged HEAD, base, and diff.
+2. Verify locally, create focused Conventional Commits, and follow the local review gate in `AGENTS.md` before every push and PR creation.
 3. Keep repository Actions disabled and verify that setting before pushes, PR creation, and merges. Never enable, dispatch, rerun, approve, or indirectly trigger Actions without explicit user authorization. Future workflows are manual-only by default.
-4. Push the branch, open a PR to `main`, and wait for any automatic current-HEAD Codex review to complete without unresolved findings. Never manually trigger or retrigger the bot. Confirmed absence permits `not_triggered`; pending, failed, cancelled, stale, or unreadable review state does not.
+4. Push the branch, open a PR to `main`, and follow the current-HEAD review procedure in `AGENTS.md`.
 5. Rebase merge the reviewed HEAD after the gates pass, verify integration into `origin/main`, and remove only the integrated task's branches and clean worktree. Preserve unrelated changes and evidence.
 
 For behavior changes or bug fixes:
